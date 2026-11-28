@@ -1,0 +1,99 @@
+:root {
+    --site-forest: #2f4539;
+    --site-ink: #23392e;
+    --site-line: #2f453933;
+    --site-focus: #ac864a;
+    --site-radius: 12px;
+    --site-shadow: 0 3px 14px rgb(20 42 30 / 14%);
+    --site-font: "Segoe UI", Arial, sans-serif;
+    --font-ui: var(--site-font);
+}
+
+.explore, .photo { border-radius: var(--site-radius); }
+.controls button { min-width: 44px; min-height: 44px; }
+
+/* The tower links have replaced the old dock and its decorative shelf. */
+#dock.dock-wrap[style*="display:none"] { display: none !important; }
+
+.topbar .tb-brand {
+    box-sizing: border-box;
+    height: 50px;
+    margin: 10px;
+    padding: 2px 8px;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: var(--site-radius);
+    background: var(--site-forest);
+    box-shadow: var(--site-shadow);
+}
+.topbar .tower-brand { padding-left: 2px; }
+.topbar .tb-brand .tb-logo { width: clamp(100px, 14vw, 148px); }
+
+body > .tb-actions {
+    position: fixed;
+    top: max(10px, env(safe-area-inset-top)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    z-index: 100000;
+    height: 50px !important;
+    box-sizing: border-box;
+    padding: 2px 6px;
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-radius);
+    background: white;
+    box-shadow: var(--site-shadow);
+}
+body > .dropdown-menu {
+    top: calc(max(10px, env(safe-area-inset-top)) + 56px) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    z-index: 100002;
+    max-width: calc(100vw - 20px);
+}
+@media (max-width: 480px) {
+    body > .tb-actions { gap: 0 !important; }
+    body > .tb-actions .control-btn { width: 40px; height: 44px; padding: 0; justify-content: center; }
+    body > .tb-actions .control-btn span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        display: block;
+    }
+}
+
+.control-btn, .jumpbar-item, .dropdown-item, .tour-pill,
+body .side-360-btn::after, #floorMapBtn, #hhFloorSelect {
+    font-family: var(--site-font);
+}
+
+body #backBtn, body #closeCard.close-btn2 {
+    top: max(10px, env(safe-area-inset-top)) !important;
+    left: max(10px, env(safe-area-inset-left)) !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    border-radius: var(--site-radius) !important;
+    border: 1px solid var(--site-line) !important;
+    color: white !important;
+    background: var(--site-forest) !important;
+    box-shadow: var(--site-shadow) !important;
+}
+body #backBtn:hover, body #closeCard.close-btn2:hover { background: #20372b !important; }
+#backBtn svg, #closeCard.close-btn2 svg { stroke: currentColor; }
+
+@media (min-width: 769px) {
+    body #floorMapBtn {
+        top: max(10px, env(safe-area-inset-top));
+        left: calc(max(10px, env(safe-area-inset-left)) + 54px);
+    }
+}
+
+body #floorMapBtn, body #hhFloorSelect {
+    border-color: var(--site-line);
+    border-radius: var(--site-radius);
+    box-shadow: var(--site-shadow);
+}
+
+body :is(a, button, [role="button"]):focus-visible {
+    outline: 3px solid var(--site-focus);
+    outline-offset: 2px;
+}

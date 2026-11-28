@@ -1,0 +1,52 @@
+.future-vision-control { position: fixed; right: 24px; bottom: 24px; z-index: 12001; }
+.future-vision-button { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid #b9a574; border-radius: 999px; background: #2f4539; color: #fff; box-shadow: 0 4px 18px #12291c33; cursor: pointer; font: 600 11px/1.2 Arial,sans-serif; letter-spacing: 1.5px; text-transform: uppercase; transition: background .18s ease, transform .18s ease; }
+.future-vision-button svg { width: 19px; height: 19px; color: #e2ce9d; }
+.future-vision-button:hover { background: #3c5848; transform: translateY(-2px); }
+.future-vision-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.future-vision-button[aria-pressed="true"] { background: #fffdf7; color: #2f4539; }
+.future-vision-button[aria-busy="true"] { cursor: progress; }
+.future-vision-status { position: absolute; bottom: 56px; right: 0; width: max-content; max-width: 260px; border-radius: 10px; background: #fffdf7; color: #2f4539; box-shadow: 0 3px 14px #12291c22; font: 12px/1.4 Arial,sans-serif; }
+.future-vision-status:not(:empty) { padding: 9px 12px; }
+/* Keep the page's original image and video sizing. */
+.future-vision-control { position: fixed; left: 24px; bottom: 24px; right: auto; z-index: 12001; display: flex; align-items: center; gap: 10px; }
+.future-vision-button { position: relative; min-height: 50px; padding: 13px 18px; border-radius: var(--r-lg); font-family: var(--font-ui); letter-spacing: 2px; }
+.future-vision-status { bottom: 60px; left: 0; right: auto; }
+@media(max-width:600px) {
+ .future-vision-control { left:14px; bottom:16px; gap:8px; }
+ .future-vision-button { min-height:50px; padding:13px 14px; font-size:10px; letter-spacing:1px; }
+}
+@media(prefers-reduced-motion: reduce) { .future-vision-button { transition: none; } }
+
+/* Only the group is anchored to the viewport. Each button occupies its own space. */
+.future-vision-control > #currentStatusBtn,
+.future-vision-control > #futureVisionButton {
+    position: relative !important;
+    inset: auto !important;
+    margin: 0;
+}
+
+/* Home actions follow the website's shared control palette and typography. */
+.future-home-page .future-vision-control > button {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--site-line);
+    border-radius: 999px;
+    background: white;
+    color: var(--site-ink);
+    box-shadow: var(--site-shadow);
+    font: 600 11px/1.2 var(--site-font);
+    letter-spacing: 1.5px;
+}
+.future-home-page .future-vision-button svg { color: currentColor; }
+.future-home-page .future-vision-control > button:hover,
+.future-home-page .future-vision-control > button[aria-pressed="true"] {
+    background: var(--site-forest);
+    color: white;
+}
+@media (max-width: 600px) {
+    .future-home-page .future-vision-control > button {
+        padding-inline: 12px;
+        letter-spacing: 1px;
+    }
+}

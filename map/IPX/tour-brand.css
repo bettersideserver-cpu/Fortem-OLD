@@ -1,0 +1,46 @@
+.topbar .tb-brand {
+    height: auto;
+    padding: 3px 8px;
+    background: #2f4539;
+    overflow: hidden;
+}
+
+.tb-brand .tb-logo {
+    display: block;
+    width: clamp(156px, 25vw, 224px);
+    height: auto;
+}
+
+.topbar .tower-brand {
+    margin: 10px;
+    gap: 6px;
+    padding: 2px 8px 2px 2px;
+    border: 1px solid rgb(255 255 255 / 18%);
+    border-radius: 12px;
+}
+
+.tower-brand .tb-logo {
+    width: clamp(100px, 14vw, 148px);
+}
+
+.tower-back {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.tower-back:hover {
+    background: rgb(255 255 255 / 12%);
+}
+
+.tower-back:focus-visible {
+    outline: 2px solid #d9bf91;
+    outline-offset: -3px;
+}

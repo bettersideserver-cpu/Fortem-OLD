@@ -1,0 +1,51 @@
+/* Open media overlays cover the fixed tour toolbar and dropdown. */
+#galleryOverlay.is-open,
+#walkthroughOverlay.is-open {
+    z-index: 100010;
+}
+
+#galleryOverlay .gallery-close,
+#galleryOverlay .gallery-nav,
+#walkthroughOverlay .walkthrough-close {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    color: #18392e;
+    background: #fff;
+    border: 1px solid #fff;
+    box-shadow: 0 2px 10px #0005;
+    font: 600 28px/1 Arial, sans-serif;
+}
+
+#galleryOverlay .gallery-close,
+#walkthroughOverlay .walkthrough-close {
+    font-size: 22px;
+}
+
+#galleryOverlay button:hover,
+#galleryOverlay button:focus-visible,
+#walkthroughOverlay .walkthrough-close:hover,
+#walkthroughOverlay .walkthrough-close:focus-visible {
+    color: #fff;
+    background: #264d40;
+}
+
+#galleryOverlay button:focus-visible,
+#walkthroughOverlay .walkthrough-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Reserve room above the player for the close button, including in landscape. */
+#walkthroughOverlay > .walkthrough-video-wrap {
+    box-sizing: border-box;
+    width: min(96vw, calc((100vh - 100px) * 16 / 9));
+    width: min(96vw, calc((100dvh - 100px) * 16 / 9));
+    max-width: none;
+    aspect-ratio: 16 / 9;
+}
+
+#walkthroughOverlay .walkthrough-close {
+    top: max(8px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+}
