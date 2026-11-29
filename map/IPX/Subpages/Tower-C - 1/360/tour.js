@@ -5,7 +5,7 @@
         
         "gym": {
                 "name": "Gym",
-                "image": "gym"
+                "image": "Gym"
         },
         "sports": {
                 "name": "sports",
